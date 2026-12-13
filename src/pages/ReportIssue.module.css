@@ -1,0 +1,161 @@
+.page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 8%;
+  color: #f8fafc;
+}
+
+.heading {
+  max-width: 700px;
+  margin-bottom: 50px;
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+  color: #72a8ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.heading h1 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: clamp(40px,5vw,52px);
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.heading > p:last-child {
+  max-width: 650px;
+  margin-top: 20px;
+  color: #aeb8ca;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #d6deeb;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #33445f;
+  border-radius: 10px;
+  background: #151f30;
+  color: #f8fafc;
+  font: inherit;
+  outline: none;
+  transition: .2s ease;
+}
+
+.form input::placeholder,
+.form textarea::placeholder {
+  color: #74839a;
+}
+
+.form select {
+  color: #aeb8ca;
+}
+
+.form select option {
+  background: #151f30;
+  color: #f8fafc;
+}
+
+.form select:valid {
+  color: #f8fafc;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  border-color: #5b8fe8;
+  background: #182438;
+  box-shadow: 0 0 0 3px rgba(91,143,232,.12);
+}
+
+.form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.form button {
+  width: fit-content;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 10px;
+  background: #3478e5;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.form button:hover {
+  transform: translateY(-2px);
+  background: #4a8af0;
+  box-shadow: 0 8px 20px rgba(52,120,229,.18);
+}
+
+.success {
+  padding: 40px;
+  border: 1px solid #285d45;
+  border-radius: 18px;
+  background: #12271d;
+}
+
+.success h2 {
+  margin: 0;
+  color: #72d99b;
+  font-size: 28px;
+}
+
+.success p {
+  margin-top: 12px;
+  color: #9db9aa;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .page { padding: 70px 6%; }
+}
+
+@media (max-width: 600px) {
+  .page { padding: 60px 6%; }
+  .heading { margin-bottom: 40px; }
+  .heading h1 { font-size: clamp(36px,10vw,46px); }
+  .heading > p:last-child { font-size: 16px; }
+  .form { gap: 18px; }
+  .form button { width: 100%; }
+  .success { padding: 28px; }
+  .success h2 { font-size: 24px; }
+}
+
+@media (max-width: 400px) {
+  .page { padding: 50px 5%; }
+
+  .form input,
+  .form select,
+  .form textarea {
+    padding: 13px;
+  }
+
+  .success { padding: 24px; }
+}

@@ -1,0 +1,86 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(225, 233, 225, 0.9);
+  box-shadow: 0 5px 24px rgba(25, 55, 37, 0.045);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.navbar {
+  width: min(100% - 2 * var(--page-gutter), 1360px);
+  min-height: 82px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.brandMark {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(145deg, #239b6b, #106b49);
+  box-shadow: 0 7px 16px rgba(22, 134, 91, 0.2);
+}
+
+.brandMark svg { width: 31px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.brandText { display: flex; flex-direction: column; color: var(--text); font-family: var(--font-heading); font-size: 22px; font-weight: 800; line-height: 1.05; letter-spacing: -0.8px; }
+.brandText > span { display: inline; color: var(--primary); }
+.brandText small { margin-top: 5px; color: var(--text-subtle); font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.035em; }
+
+.navContent { display: flex; align-items: center; gap: clamp(22px, 3vw, 42px); }
+.navLinks { display: flex; align-items: center; gap: clamp(17px, 2.2vw, 30px); margin: 0; padding: 0; list-style: none; }
+.navLink { position: relative; display: inline-flex; align-items: center; min-height: 42px; color: #58665d; font-size: 13px; font-weight: 700; text-decoration: none; transition: color var(--transition-fast); }
+.navLink::after { position: absolute; right: 0; bottom: 3px; left: 0; height: 2px; border-radius: 99px; background: var(--primary); content: ''; transform: scaleX(0); transform-origin: left; transition: transform var(--transition-base); }
+.navLink:hover, .navLink.active { color: var(--primary-dark); }
+.navLink:hover::after, .navLink.active::after { transform: scaleX(1); }
+
+.reportButton { min-height: 46px; padding: 0 19px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid var(--primary); border-radius: var(--radius-pill); color: #fff; background: var(--primary); box-shadow: 0 7px 16px rgba(22, 134, 91, 0.16); font-size: 13px; font-weight: 700; text-decoration: none; transition: transform var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast); }
+.reportButton:hover { transform: translateY(-2px); background: var(--primary-dark); box-shadow: 0 10px 22px rgba(22, 134, 91, 0.22); }
+.reportButton svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.menuButton { display: none; width: 44px; height: 44px; place-items: center; border: 1px solid var(--border); border-radius: 13px; color: var(--text); background: var(--surface); }
+.menuButton svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.mobileMenuAnchor { display: none; }
+
+@media (max-width: 900px) {
+  .navbar { min-height: 74px; }
+  .menuButton { display: grid; }
+  .navContent { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; padding: 16px var(--page-gutter) 24px; align-items: stretch; flex-direction: column; gap: 18px; border-bottom: 1px solid var(--border); background: #fff; box-shadow: 0 18px 30px rgba(25, 55, 37, 0.09); }
+  .navContent.open { display: flex; animation: menuDrop 180ms ease both; }
+  .navLinks { align-items: stretch; flex-direction: column; gap: 2px; }
+  .navLinks li { width: 100%; }
+  .navLink { width: 100%; min-height: 46px; padding: 0 3px; }
+  .navLink::after { right: auto; bottom: 4px; width: 32px; }
+  .reportButton { align-self: flex-start; }
+}
+
+@keyframes menuDrop { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 480px) {
+  .navbar { min-height: 70px; }
+  .brandMark { width: 39px; height: 39px; border-radius: 12px; }
+  .brandText { font-size: 20px; }
+  .brandText small { font-size: 8px; }
+  .menuButton { width: 41px; height: 41px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navContent.open { animation: none; }
+  .navLink, .navLink::after, .reportButton { transition: none; }
+}
