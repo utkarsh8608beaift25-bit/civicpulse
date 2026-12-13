@@ -9,6 +9,7 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Profile from "../pages/Profile";
 import ExploreMap from "../pages/ExploreMap";
+import Community from "../pages/Community";
 import ProtectedRoute from "./ProtectedRoute";
 
 function AppRoutes() {
@@ -17,6 +18,7 @@ function AppRoutes() {
     <Route path="/about" element={<About />} />
     <Route path="/contact" element={<Contact />} />
     <Route path="/explore-map" element={<ExploreMap />} />
+    <Route path="/community" element={<Community />} />
     <Route path="/report" element={<ProtectedRoute><ReportIssue /></ProtectedRoute>} />
     <Route path="/login" element={<Login />} />
     <Route path="/register" element={<Register />} />

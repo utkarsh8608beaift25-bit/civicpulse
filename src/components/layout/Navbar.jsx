@@ -8,6 +8,7 @@ const links = [
   { label: "About", to: "/about" },
   { label: "My Reports", to: "/my-reports" },
   { label: "Explore Map", to: "/explore-map" },
+  { label: "Community", to: "/community" },
   { label: "Contact", to: "/contact" },
 ];
 function MenuIcon({ open }) { return open ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>; }
