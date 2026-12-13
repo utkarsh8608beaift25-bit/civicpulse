@@ -1,0 +1,22 @@
+CIVICPULSE PHASE 8 - INTERACTIVE COMMUNITY MAP
+
+Prerequisite: Run this from the CivicPulse project root:
+  npm install leaflet react-leaflet
+
+Apply:
+1. Extract this ZIP.
+2. Merge its src folder into D:\FEE_PROJECT\civicpulse (the folder containing package.json).
+3. Replace the matching files when prompted.
+4. Start/restart Vite:
+   npm run dev
+5. Open http://localhost:5173/explore-map
+
+Features:
+- React Leaflet map using OpenStreetMap tiles.
+- Responsive map dashboard with search, category and status filters.
+- Clickable issue markers and detail popups.
+- Demo sample issues centered around Rajpura, Punjab.
+- Saved reports will appear on the map when they contain numeric lat/lng coordinates.
+
+Important demo limitation:
+Existing report form submissions currently save a text location only, not map coordinates. Those reports therefore remain in My Reports but cannot be accurately plotted yet. The map includes sample markers. A later enhancement can add map-click location selection to the report form. Data remains browser-local; no backend is used.

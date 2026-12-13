@@ -1,0 +1,15 @@
+CIVICPULSE PHASE 6 REPAIR
+
+This patch restores the full Phase 2 Navbar CSS and appends the Phase 6 authentication button styles.
+
+Extract/merge this ZIP into the CivicPulse project root (the folder containing package.json). Replace only:
+src/components/layout/Navbar.module.css
+
+Do not replace App.jsx, index.css, main.jsx, Home.jsx, Hero.jsx, or other files with this patch.
+
+Then restart the Vite dev server from the project root:
+1. In terminal press Ctrl+C
+2. Run: npm run dev
+3. Hard refresh the browser with Ctrl+Shift+R
+
+This patch addresses the confirmed missing Navbar styles. If the large black polygon remains, send the browser DevTools Console error and the CSS/component for the element producing it; it is not explained by the supplied Hero.module.css, whose rules define a light gradient illustration.

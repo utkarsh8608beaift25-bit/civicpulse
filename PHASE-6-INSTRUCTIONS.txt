@@ -1,0 +1,28 @@
+CIVICPULSE - PHASE 6: AUTHENTICATION & USER PROFILES
+
+Merge the contents of this ZIP into your existing CivicPulse project root (the folder containing package.json). Do not extract into a new project folder.
+
+Files included:
+- src/App.jsx (updated to add AuthProvider)
+- src/context/AuthContext.jsx (new)
+- src/routes/AppRoutes.jsx (updated routes)
+- src/routes/ProtectedRoute.jsx (new)
+- src/pages/Login.jsx (new)
+- src/pages/Register.jsx (new)
+- src/pages/Profile.jsx (new)
+- src/pages/Auth.module.css (new)
+- src/components/layout/Navbar.jsx (updated account links)
+- src/components/layout/Navbar.module.css (appended account button styles)
+
+No new npm package is required. Existing dependencies are sufficient.
+
+After merging:
+1. Run npm run dev from the project root.
+2. Visit /register and create a test account.
+3. Confirm the navbar changes to a profile link.
+4. Visit /profile, update the display name, and sign out.
+5. Sign in at /login.
+6. Try /my-reports while signed out; it should redirect to /login.
+
+IMPORTANT PROTOTYPE LIMITATION:
+This phase uses browser LocalStorage only to demonstrate the authentication flow. It is not secure production authentication: user records and passwords are stored in the browser and can be inspected. Use only a disposable test password. Do not use real credentials. Phase 8 will replace this prototype with Firebase Authentication and proper security rules. Existing report records remain in the same civicpulseReports LocalStorage key; this phase does not yet associate reports with individual accounts.

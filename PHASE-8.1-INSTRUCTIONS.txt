@@ -1,0 +1,26 @@
+CIVICPULSE PHASE 8.1 - LOCATION PICKER
+
+This is a targeted update to the existing Report Issue page.
+
+WHAT IT ADDS
+- Interactive OpenStreetMap picker embedded in the report form.
+- Click the map to place or move the issue marker.
+- Use My Current Location button (browser location permission required).
+- Saves numeric lat and lng fields with each report in LocalStorage.
+- Explore Map already reads reports with lat/lng, so newly submitted reports can appear there.
+
+APPLY
+1. Stop Vite with Ctrl+C.
+2. Extract this ZIP.
+3. Merge the ZIP's src folder into:
+   D:\FEE_PROJECT\civicpulse\src
+4. Replace the two matching ReportIssue files.
+5. Run: npm run dev
+6. Open /report, fill the form, select a map point, and submit.
+7. Open /my-reports to confirm the report, then /explore-map to find its marker.
+
+NOTES
+- No new npm packages are required. The project already has leaflet and react-leaflet.
+- Location permission is optional if the user manually clicks the map.
+- The typed street/landmark field remains the human-readable location; coordinates are stored separately.
+- This is a frontend demo. Reports remain in the current browser's LocalStorage.

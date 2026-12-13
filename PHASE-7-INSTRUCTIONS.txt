@@ -1,0 +1,32 @@
+CIVICPULSE - PHASE 7
+Citizen report workflow (frontend-only)
+
+WHAT THIS PHASE ADDS
+- Report submission requires a signed-in citizen.
+- Reports are associated with the currently signed-in local demo account.
+- Added report title, priority, longer description validation, and optional image preview.
+- Reports are stored through a reusable localStorage helper.
+- My Reports now shows only the signed-in user's reports, with status filters, reference IDs, photo previews, and delete confirmation.
+- Added a success notice after submitting a report.
+- Kept the existing routes, component styling approach, and no new dependencies.
+
+HOW TO APPLY
+1. Stop Vite in the terminal with Ctrl+C.
+2. Extract this ZIP directly into the CivicPulse project root, the folder containing package.json.
+3. Allow the files to merge and replace the listed files when prompted.
+4. Run: npm run dev
+5. Sign in, open Report an Issue, submit a test report, and check My Reports.
+
+FILES IN THIS PATCH
+- src/utils/reportStorage.js (new)
+- src/pages/ReportIssue.jsx (replace)
+- src/pages/ReportIssue.module.css (append new styles to existing file)
+- src/pages/MyReports.jsx (replace)
+- src/pages/MyReports.module.css (append new styles to existing file)
+- src/routes/AppRoutes.jsx (replace)
+
+IMPORTANT DEMO LIMITATIONS
+- This is a frontend-only prototype. Reports exist only in the current browser's localStorage.
+- They do not sync across devices and are not sent to a real government department.
+- Photo uploads are limited to 700 KB to reduce browser storage problems.
+- Do not store sensitive or real personal information in this demo.

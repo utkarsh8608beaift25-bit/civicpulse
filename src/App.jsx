@@ -1,12 +1,8 @@
-import Layout from "./components/layout/Layout"
-import AppRoutes from "./routes/AppRoutes"
+import Layout from "./components/layout/Layout";
+import AppRoutes from "./routes/AppRoutes";
+import { AuthProvider } from "./context/AuthContext";
 
 function App() {
-  return (
-    <Layout>
-      <AppRoutes />
-    </Layout>
-  )
+  return <AuthProvider><Layout><AppRoutes /></Layout></AuthProvider>;
 }
-
 export default App;
