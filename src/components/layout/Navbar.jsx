@@ -28,7 +28,7 @@ function Navbar() {
   useEffect(() => { setMenuOpen(false); setNotificationsOpen(false); }, [location.pathname]);
   useEffect(() => { if (!menuOpen) return undefined; const close = (event) => { if (event.key === "Escape") setMenuOpen(false); }; window.addEventListener("keydown", close); return () => window.removeEventListener("keydown", close); }, [menuOpen]);
   return <header className={styles.header}><nav className={styles.navbar} aria-label="Main navigation">
-    <Link className={styles.brand} to="/" aria-label="CivicPulse home"><span className={styles.brandMark} aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3.5 27.5 10v12L16 28.5 4.5 22V10L16 3.5Z" /><path d="M8.5 16h5l2.2-5 3.2 10 2.1-5h2.5" /></svg></span><span className={styles.brandText}>Civic<span>Pulse</span><small>Better streets. Stronger communities.</small></span></Link>
+    <Link className={styles.brand} to="/" aria-label="CivicPulse home"><span className={styles.brandMark} aria-hidden="true"><span className={styles.brandInitials}>CP</span></span><span className={styles.brandText}>Civic<span>Pulse</span><small>Better streets. Stronger communities.</small></span></Link>
     <div className={`${styles.navContent} ${menuOpen ? styles.open : ""}`}><ul className={styles.navLinks}>{links.map(({ label, to, end }) => <li key={to}><NavLink to={to} end={end} className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ""}`}>{label}</NavLink></li>)}</ul>
       <div className={styles.accountActions}>{user ? <>
         <div className={styles.notificationWrap}>

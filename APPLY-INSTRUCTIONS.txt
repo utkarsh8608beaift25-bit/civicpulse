@@ -1,0 +1,14 @@
+CivicPulse targeted repair
+
+1. Stop Vite with Ctrl+C.
+2. Extract this ZIP.
+3. Merge the included src folder into D:\FEE_PROJECT\civicpulse\src.
+4. Replace these three files only:
+   - components/layout/Navbar.module.css
+   - components/home/IssueCategories.jsx
+   - components/home/IssueCategories.module.css
+
+This restores the corrected category images and removes the image-overlay labels and number badges. It also tightens navbar spacing so the Report an Issue button remains fully visible. The CivicPulse brand remains on one line with the tagline below.
+
+Navbar.jsx, all Footer files, and all Hero files are untouched.
+After applying, run npm run dev and hard-refresh with Ctrl+Shift+R.

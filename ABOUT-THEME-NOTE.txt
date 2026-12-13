@@ -1,0 +1,4 @@
+About page colour-only theme alignment.
+Replace src/pages/About.module.css only.
+The layout, structure, content, About.jsx, Home page, Navbar and Footer are unchanged.
+Palette is aligned with CivicPulse's emerald green and ivory navbar branding.

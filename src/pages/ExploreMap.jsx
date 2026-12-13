@@ -31,7 +31,15 @@ export default function ExploreMap() {
   return <main className={styles.page}>
     <section className={styles.hero}>
       <div className={styles.heroCopy}><span className={styles.eyebrow}><i /> COMMUNITY INTELLIGENCE</span><h1>See your city.<br/><em>Shape its future.</em></h1><p>Explore local concerns, understand what's happening nearby, and follow the improvements your community deserves.</p></div>
-      <div className={styles.heroAction}><span className={styles.live}><i/> LIVE COMMUNITY MAP</span><Link to="/report" className={styles.reportButton}><span>＋</span> Report an issue</Link><small>Your neighbourhood. Your voice.</small></div>
+      <div className={styles.heroAction}>
+        <div className={styles.heroPulseCard}>
+          <div className={styles.pulseTop}><span className={styles.live}><i/> LIVE CITY PULSE</span><span className={styles.pulseTag}>RAJPURA</span></div>
+          <div className={styles.pulseMain}><strong>{filtered.length.toString().padStart(2,"0")}</strong><span>community<br/>reports on the map</span></div>
+          <div className={styles.pulseDivider}><span style={{width:`${filtered.length ? (resolved / filtered.length) * 100 : 0}%`}} /></div>
+          <div className={styles.pulseStats}><span><i className={styles.pulseActive}/> {active} need attention</span><span><i className={styles.pulseResolved}/> {resolved} resolved</span></div>
+          <Link to="/report" className={styles.reportButton}><span>＋</span> Report an issue <b>↗</b></Link>
+        </div>
+      </div>
       <div className={styles.heroOrb} aria-hidden="true" />
     </section>
 

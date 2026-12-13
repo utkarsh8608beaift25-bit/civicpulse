@@ -1,0 +1,7 @@
+CivicPulse About page refinement
+
+Replace only:
+- src/pages/About.jsx
+- src/pages/About.module.css
+
+No other page, Navbar, Footer, route, or shared stylesheet is included.

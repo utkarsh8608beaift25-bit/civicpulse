@@ -1,92 +1,107 @@
 import { Link } from "react-router-dom";
 import styles from "./About.module.css";
 
-const features = [
-  ["01", "Easy Reporting", "Share a civic issue without dealing with a complicated reporting process."],
-  ["02", "Stay Aware", "See the kinds of problems people are noticing in their communities."],
-  ["03", "Make It Visible", "Give local issues a place where they can be seen and understood."],
+const principles = [
+  { number: "01", title: "Make reporting simple", text: "A useful civic platform should make it easier to explain a problem, not add another complicated process." },
+  { number: "02", title: "Make local issues visible", text: "Clear reports help people understand what is happening around them and what deserves attention." },
+  { number: "03", title: "Keep communities involved", text: "When people can follow issues and support one another, local improvement becomes a shared effort." },
 ];
 
 const steps = [
-  ["01", "Report an issue", "Tell us what is happening and where it needs attention."],
-  ["02", "Keep track", "Find your reports later and keep your information organised."],
-  ["03", "Stay involved", "Keep an eye on the issues that matter to your community."],
-];
-
-const purpose = [
-  ["Why We Built It", "Local problems are part of everyday life, but reporting them is not always easy. CivicPulse was created to make that first step simpler."],
-  ["What We Believe", "A better city is not built by one person. It starts when people notice problems, speak up, and take an interest in their community."],
+  { number: "01", title: "Notice something", text: "Spot an issue on a street, in a public space, or somewhere in your neighbourhood." },
+  { number: "02", title: "Share the details", text: "Add a clear description and location so the issue is easier to understand." },
+  { number: "03", title: "Stay connected", text: "Keep track of your report and see what your community is bringing forward." },
 ];
 
 function About() {
   return (
-    <section className={styles.page}>
-      <div className={styles.intro}>
-        <p className={styles.eyebrow}>ABOUT CIVICPULSE</p>
-        <h1>Small reports can lead to real change.</h1>
-        <p>
-          CivicPulse is a simple platform where people can report problems
-          around them and help bring more attention to the places they live.
-        </p>
-      </div>
+    <main className={styles.page}>
+      <section className={styles.intro} aria-labelledby="about-title">
+        <div className={styles.introCopy}>
+          <p className={styles.eyebrow}><span /> THE STORY BEHIND CIVICPULSE</p>
+          <h1 id="about-title">Better streets begin when someone speaks up.</h1>
+          <p className={styles.lead}>CivicPulse gives people a clearer way to raise local concerns, follow community issues, and take part in making the places around them better.</p>
+        </div>
+        <div className={styles.identityPanel} aria-label="CivicPulse community illustration">
+          <div className={styles.identityTop}><span className={styles.pulseDot} /> A COMMUNITY-LED APPROACH</div>
+          <div className={styles.cityVisual} aria-hidden="true">
+            <div className={styles.sunRing} />
+            <div className={`${styles.building} ${styles.buildingOne}`}><i /><i /><i /></div>
+            <div className={`${styles.building} ${styles.buildingTwo}`}><i /><i /><i /><i /></div>
+            <div className={`${styles.building} ${styles.buildingThree}`}><i /><i /></div>
+            <div className={styles.park}><span /><span /><span /></div>
+            <div className={styles.street} />
+            <div className={styles.mapPin}><span /></div>
+            <div className={styles.mapPinAlt}><span /></div>
+          </div>
+          <div className={styles.identityBottom}>
+            <div><strong>Local voices</strong><span>One shared community</span></div>
+            <div className={styles.identityMark}>CP<span>•</span></div>
+          </div>
+        </div>
+      </section>
 
-      <Section title="WHY CIVICPULSE" heading="A simpler way to speak up about local problems.">
-        <div className={styles.features}>
-          {features.map(([number, title, text]) => (
-            <article className={styles.feature} key={number}>
-              <span>{number}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
+      <section className={styles.mission}>
+        <div className={styles.missionLabel}><span className={styles.sectionIndex}>01</span><span>OUR MISSION</span></div>
+        <div className={styles.missionContent}>
+          <h2>Small problems should never have to stay invisible.</h2>
+          <p>From damaged footpaths to overflowing bins, everyday issues shape how a neighbourhood feels. CivicPulse is designed to bring those concerns into one clear, shared space, so people can report what they notice and stay aware of what matters nearby.</p>
+        </div>
+        <div className={styles.missionStamp}>BUILT AROUND<br /><strong>YOUR<br />NEIGHBOURHOOD</strong></div>
+      </section>
+
+      <section className={styles.principlesSection}>
+        <div className={styles.sectionHeading}>
+          <div><p className={styles.eyebrow}><span /> WHAT GUIDES US</p><h2>Designed for the things<br /><em>that matter locally.</em></h2></div>
+          <p className={styles.headingAside}>A good community platform should feel straightforward, useful, and open to everyone who wants to make a difference.</p>
+        </div>
+        <div className={styles.principles}>
+          {principles.map((item, index) => (
+            <article className={`${styles.principle} ${index === 1 ? styles.principleFeatured : ""}`} key={item.number}>
+              <div className={styles.principleTop}><span>{item.number}</span><span className={styles.principleArrow}>↗</span></div>
+              <div className={styles.principleIcon} aria-hidden="true">{["＋", "◎", "⌁"][index]}</div>
+              <h3>{item.title}</h3><p>{item.text}</p>
             </article>
           ))}
         </div>
-      </Section>
+      </section>
 
-      <Section title="HOW IT WORKS" heading="Three simple steps.">
-        <div className={styles.steps}>
-          {steps.map(([number, title, text]) => (
-            <div className={styles.step} key={number}>
-              <strong>{number}</strong>
-              <div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            </div>
-          ))}
+      <section className={styles.processSection}>
+        <div className={styles.processIntro}>
+          <p className={styles.eyebrow}><span /> HOW CIVICPULSE WORKS</p>
+          <h2>From noticing<br />to taking part.</h2>
+          <p>Getting involved should feel natural. Here is how a local concern becomes part of the community conversation.</p>
         </div>
-      </Section>
-
-      <Section title="OUR PURPOSE" heading="Why CivicPulse exists.">
-        <div className={styles.cards}>
-          {purpose.map(([title, text]) => (
-            <article className={styles.card} key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
+        <div className={styles.timeline}>
+          {steps.map((step, index) => (
+            <article className={styles.timelineStep} key={step.number}>
+              <div className={styles.timelineMarker}><span>{step.number}</span><i /></div>
+              <div className={styles.timelineText}><p>STEP {step.number}</p><h3>{step.title}</h3><span>{step.text}</span></div>
+              {index < steps.length - 1 && <div className={styles.timelineConnector} />}
             </article>
           ))}
         </div>
-      </Section>
+      </section>
 
-      <div className={styles.cta}>
-        <h2>Have something that needs attention?</h2>
-        <p>Report a local issue and help make it visible.</p>
-        <Link className={styles.button} to="/report">
-          Report an Issue
-        </Link>
-      </div>
-    </section>
-  );
-}
+      <section className={styles.beliefs}>
+        <div className={styles.beliefLead}>
+          <p className={styles.eyebrow}><span /> WHAT WE BELIEVE</p>
+          <h2>A better neighbourhood is a shared responsibility.</h2>
+          <p>Progress is not only about big projects. It is also about noticing the small things, making them visible, and caring enough to speak up.</p>
+        </div>
+        <div className={styles.beliefQuote}>
+          <span className={styles.quoteMark}>“</span>
+          <blockquote>Every useful change starts with someone who decides a place can be better.</blockquote>
+          <div className={styles.quoteRule}><span /> THE CIVICPULSE IDEA</div>
+        </div>
+      </section>
 
-function Section({ title, heading, children }) {
-  return (
-    <div className={styles.section}>
-      <div className={styles.heading}>
-        <p className={styles.eyebrow}>{title}</p>
-        <h2>{heading}</h2>
-      </div>
-      {children}
-    </div>
+      <section className={styles.cta}>
+        <div className={styles.ctaPattern} aria-hidden="true" />
+        <div className={styles.ctaCopy}><p className={styles.eyebrow}>YOUR COMMUNITY. YOUR VOICE.</p><h2>Have you noticed something<br />that could be better?</h2><p>Bring it to the community. A clearer picture starts with one report.</p></div>
+        <Link className={styles.ctaButton} to="/report">Report an issue <span aria-hidden="true">↗</span></Link>
+      </section>
+    </main>
   );
 }
 

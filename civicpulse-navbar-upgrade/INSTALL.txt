@@ -1,0 +1,13 @@
+CivicPulse Navbar Upgrade
+
+This patch changes ONLY:
+src/components/layout/Navbar.module.css
+
+Installation:
+1. Stop Vite with Ctrl+C.
+2. Extract this ZIP.
+3. Copy the included src folder into D:\FEE_PROJECT\civicpulse\src.
+4. Replace the existing Navbar.module.css when prompted.
+5. Run npm run dev and hard-refresh the browser (Ctrl+Shift+R).
+
+Navbar.jsx and all other pages/components are unchanged.

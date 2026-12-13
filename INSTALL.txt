@@ -1,0 +1,10 @@
+CivicPulse - My Reports page update
+
+Replace these two files in your existing project:
+- src/pages/MyReports.jsx
+- src/pages/MyReports.module.css
+
+No other files are changed. Home, About, Navbar, Footer, Report Issue, storage utilities,
+and the existing LocalStorage report format are left untouched.
+
+After replacing the files, run `npm run dev` from the project root and open `/my-reports`.

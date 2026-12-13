@@ -1,21 +1,17 @@
-CivicPulse page polish update
+CIVICPULSE HOME MAP TEXT CLARITY FIX
 
-Apply this patch to the project root (the folder containing package.json).
-Merge the included src folder and replace the matching files.
+This is a narrowly scoped CSS-only update for the Home page hero map.
 
-Updated:
-- About page visual design
-- Contact page visual design and working local demo form
-- My Reports page visual design
-- Report an Issue page visual design
+Apply:
+1. Open your CivicPulse project folder.
+2. Copy src/components/home/Hero.module.css from this ZIP into the same path in your project.
+3. Replace the existing file.
+4. If Vite is running, it should hot-reload. Otherwise run: npm run dev
+5. Hard refresh the browser with Ctrl + Shift + R.
 
-No new dependencies are required.
-Contact form submissions are saved in localStorage under civicpulseContactMessages.
-This is a frontend-only demo. Messages are not emailed or sent to a real support team.
+What changed:
+- Removed the slight default rotation from the map preview card, which can soften small text through browser anti-aliasing.
+- Increased the neighbourhood label size and contrast.
+- Improved contrast and size for the tiny compass and map-scale labels.
 
-After merging:
-1. Stop Vite with Ctrl+C.
-2. Run: npm run dev
-3. Hard refresh the browser with Ctrl+Shift+R.
-4. Check /about, /contact, /my-reports and /report.
-Do not push to GitHub until the pages have been checked locally.
+No JSX, layout, map markers, interactions, category cards, or other pages were changed.
