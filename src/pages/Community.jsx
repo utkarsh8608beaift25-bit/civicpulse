@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getReports } from "../utils/reportStorage";
+import { addNotification } from "../utils/notificationStorage";
 import styles from "./Community.module.css";
 
 const META_KEY = "civicpulseCommunityMeta";
@@ -31,7 +32,11 @@ function Community() {
     if (!user) { setNotice("Sign in to support a community report."); return; }
     const current = meta[report.id] || { votes: [], comments: [] };
     const votes = current.votes || [];
-    update({ ...meta, [report.id]: { ...current, votes: votes.includes(user.id) ? votes.filter(id => id !== user.id) : [...votes, user.id] } });
+    const removingVote = votes.includes(user.id);
+    update({ ...meta, [report.id]: { ...current, votes: removingVote ? votes.filter(id => id !== user.id) : [...votes, user.id] } });
+    if (!removingVote && report.userId && report.userId !== user.id) {
+      addNotification(report.userId, { type: "vote", title: "Someone supported your report", message: `Your report “${report.title}” received a new support vote.`, link: "/community" });
+    }
     setNotice("");
   }
   function addComment(report) {
@@ -42,6 +47,9 @@ function Community() {
     const current = meta[report.id] || { votes: [], comments: [] };
     const comments = [...(current.comments || []), { id: globalThis.crypto?.randomUUID?.() || `comment-${Date.now()}`, userId: user.id, name: user.name, text, createdAt: new Date().toISOString() }];
     update({ ...meta, [report.id]: { ...current, comments } });
+    if (report.userId && report.userId !== user.id) {
+      addNotification(report.userId, { type: "comment", title: "New comment on your report", message: `${user.name} commented on “${report.title}”.`, link: "/community" });
+    }
     setDrafts({ ...drafts, [report.id]: "" }); setNotice("Comment added.");
   }
   return <main className={styles.page}>

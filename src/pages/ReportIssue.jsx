@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { saveReport } from "../utils/reportStorage";
+import { addNotification } from "../utils/notificationStorage";
 import { CircleMarker, MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import styles from "./ReportIssue.module.css";
@@ -168,6 +169,12 @@ function ReportIssue() {
         createdAt,
         date: new Date(createdAt).toLocaleDateString(),
         reference: `CP-${Date.now().toString().slice(-7)}`,
+      });
+      addNotification(user.id, {
+        type: "report",
+        title: "Report submitted successfully",
+        message: `Your ${form.category || "civic issue"} report is now in the community tracker.`,
+        link: "/my-reports",
       });
       navigate("/my-reports", { state: { submitted: true } });
     } catch (storageError) {

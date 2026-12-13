@@ -1,0 +1,26 @@
+CivicPulse Phase 10 - Notifications System
+
+Merge the contents of this ZIP into the existing project root:
+D:\FEE_PROJECT\civicpulse
+
+The ZIP contains only changed/new src files. Keep the folder structure and allow files to merge/replace.
+
+Features:
+- Navbar notification bell for signed-in users
+- Unread badge and notification dropdown
+- Mark all as read, mark an individual notification as read, clear all
+- Notification when the signed-in user submits a report
+- Notification to a report owner when another user supports their report
+- Notification to a report owner when another user comments
+- Notifications persist in LocalStorage, scoped by user ID
+
+After merging:
+1. Stop Vite with Ctrl+C.
+2. Run npm run dev.
+3. Sign in and submit a report. Check the bell for the submission notification.
+4. To test community interaction notifications, create/sign in with a second demo account in a separate browser profile, then support/comment on the first account's report. Check the first account's notification bell.
+
+Limitations:
+- LocalStorage is browser-local and does not sync between devices/browsers.
+- Status-change notifications require a status-management workflow; the current citizen-only frontend does not have an authorized status editor, so this patch does not fabricate those updates.
+- This is a frontend demo, not secure or server-delivered push notification infrastructure.
